@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Shield · Spot & Stop AI Scams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #0A0F1E;
+            color: #E9EDF5;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1.2rem;
+            flex: 1;
+        }
+
+        /* header */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 0 1.5rem;
+            border-bottom: 1px solid #1E2A3A;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            display: grid;
+            grid-template-columns: repeat(3, 5px);
+            grid-template-rows: repeat(3, 5px);
+            gap: 2px;
+        }
+
+        .logo-icon span {
+            background: #F5B041;
+            border-radius: 1px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: -0.3px;
+        }
+
+        .brand span {
+            color: #F5B041;
+            font-weight: 500;
+        }
+
+        .badge {
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: #1E2A3A;
+            padding: 0.25rem 0.7rem;
+            border-radius: 40px;
+            color: #B0C4DE;
+            border: 1px solid #2F3E55;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links button {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #8FA3BE;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-links button:hover {
+            color: #E9EDF5;
+            background: #1A2537;
+        }
+
+        .nav-links button.active {
+            background: #F5B041;
+            color: #0A0F1E;
+        }
+
+        /* hero */
+        .hero {
+            margin: 1.5rem 0 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: #F5B041;
+            display: block;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: #B0C4DE;
+            max-width: 700px;
+            border-left: 3px solid #F5B041;
+            padding-left: 1rem;
+            margin-top: 0.6rem;
+        }
+
+        /* page sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* tool card */
+        .tool-card {
+            background: #101826;
+            border: 1px solid #1F2E42;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .tool-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #1E2A3A;
+            padding-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #8FA3BE;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: #E9EDF5;
+            background: #1A2537;
+        }
+
+        .tab-btn.active {
+            background: #F5B041;
+            color: #0A0F1E;
+            border-color: #F5B041;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #B0C4DE;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            background: #0B111C;
+            border: 1px solid #253344;
+            border-radius: 16px;
+            padding: 0.9rem 1.2rem;
+            color: #E9EDF5;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: #F5B041;
+            background: #0F1825;
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: #F5B041;
+            color: #0A0F1E;
+            font-weight: 700;
+            padding: 0.85rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary:hover {
+            background: #FFC15E;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 176, 65, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid #2F405A;
+            color: #E9EDF5;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #F5B041;
+            color: #F5B041;
+        }
+
+        /* result area */
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 20px;
+            background: #0B111C;
+            border: 1px solid #253344;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+        }
+
+        .risk-high {
+            background: #3D1A1A;
+            color: #FF6B6B;
+            border: 1px solid #8B2E2E;
+        }
+
+        .risk-medium {
+            background: #3D2E1A;
+            color: #F5B041;
+            border: 1px solid #8B6E2E;
+        }
+
+        .risk-low {
+            background: #1A3D2A;
+            color: #4CD97B;
+            border: 1px solid #2E8B5A;
+        }
+
+        .reason-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .reason-list li {
+            padding: 0.5rem 0 0.5rem 1.8rem;
+            position: relative;
+            color: #B0C4DE;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #1A2537;
+        }
+
+        .reason-list li:last-child {
+            border-bottom: none;
+        }
+
+        .reason-list li::before {
+            content: "⚠️";
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .advice-box {
+            background: #131D2E;
+            border-left: 4px solid #F5B041;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #D0DCEB;
+        }
+
+        .advice-box strong {
+            color: #F5B041;
+        }
+
+        .score-bar-wrap {
+            margin: 1rem 0 0.5rem;
+        }
+
+        .score-bar {
+            height: 10px;
+            background: #1A2537;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.6s ease;
+            background: linear-gradient(90deg, #4CD97B, #F5B041, #FF6B6B);
+        }
+
+        /* section label */
+        .section-label {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #F5B041;
+            margin: 2rem 0 1rem;
+            font-weight: 500;
+        }
+
+        /* example grid */
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0 2rem;
+        }
+
+        .example-card {
+            background: #101826;
+            border: 1px solid #1F2E42;
+            border-radius: 20px;
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .example-card:hover {
+            border-color: #F5B041;
+            background: #0F1A28;
+            transform: translateY(-2px);
+        }
+
+        .example-card h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .example-card p {
+            font-size: 0.8rem;
+            color: #8FA3BE;
+        }
+
+        /* stats strip */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-item {
+            background: #0B111C;
+            border-radius: 20px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            border: 1px solid #1F2E42;
+        }
+
+        .stat-item .num {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #F5B041;
+        }
+
+        .stat-item .label {
+            font-size: 0.75rem;
+            color: #8FA3BE;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* community reports */
+        .report-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .report-item {
+            background: #0B111C;
+            border: 1px solid #1F2E42;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .report-item .report-text {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        .report-item .report-meta {
+            font-size: 0.75rem;
+            color: #6C7E99;
+        }
+
+        .report-tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            background: #1A2537;
+            color: #B0C4DE;
+            border: 1px solid #2A3A52;
+        }
+
+        /* education hub */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .edu-card {
+            background: #101826;
+            border: 1px solid #1F2E42;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .edu-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .edu-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #F5B041;
+        }
+
+        .edu-card p {
+            font-size: 0.9rem;
+            color: #A6B8D0;
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-card .tips {
+            font-size: 0.85rem;
+            color: #8FA3BE;
+            padding-left: 1rem;
+        }
+
+        .edu-card .tips li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* simulator */
+        .sim-chat {
+            background: #0B111C;
+            border: 1px solid #253344;
+            border-radius: 20px;
+            padding: 1.2rem;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .sim-msg {
+            max-width: 80%;
+            padding: 0.7rem 1rem;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .sim-msg.scammer {
+            background: #1A2537;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            color: #E9EDF5;
+        }
+
+        .sim-msg.user {
+            background: #F5B041;
+            color: #0A0F1E;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+
+        .sim-msg.system {
+            background: transparent;
+            align-self: center;
+            color: #F5B041;
+            font-size: 0.8rem;
+            font-style: italic;
+            border: 1px dashed #2F405A;
+            padding: 0.5rem 1rem;
+            max-width: 90%;
+        }
+
+        .sim-choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.5rem 0;
+        }
+
+        .sim-choice {
+            background: #1A2537;
+            border: 1px solid #2F405A;
+            color: #E9EDF5;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .sim-choice:hover {
+            border-color: #F5B041;
+            background: #1F2E42;
+        }
+
+        .sim-choice.correct {
+            border-color: #4CD97B;
+            background: #1A3D2A;
+        }
+
+        .sim-choice.wrong {
+            border-color: #FF6B6B;
+            background: #3D1A1A;
+        }
+
+        .sim-score {
+            font-size: 0.85rem;
+            color: #8FA3BE;
+            margin-top: 0.5rem;
+        }
+
+        .sim-score strong {
+            color: #F5B041;
+        }
+
+        /* toast notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #F5B041;
+            color: #0A0F1E;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            border-top: 1px solid #1E2A3A;
+            padding: 1.5rem 0 1rem;
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            color: #5A6E88;
+            font-size: 0.8rem;
+            gap: 0.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .tool-card { padding: 1.3rem 1rem; }
+            .hero h1 { font-size: 2rem; }
+            .top-bar { flex-direction: column; align-items: flex-start; }
+            .report-item { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- header -->
+        <header class="top-bar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="brand">FRAUD <span>SHIELD</span></div>
+                <div class="badge">LIVE TOOL</div>
+            </div>
+            <nav class="nav-links">
+                <button class="active" data-nav="analyze">🔍 Analyze</button>
+                <button data-nav="simulator">🎮 Simulator</button>
+                <button data-nav="community">🌐 Community</button>
+                <button data-nav="learn">📚 Learn</button>
+            </nav>
+        </header>
+
+        <!-- hero -->
+        <section class="hero">
+            <h1>SPOT IT.<br><span class="highlight">STOP IT.</span></h1>
+            <div class="hero-sub">Before it costs anything. AI‑powered scam detection, training, and community defense.</div>
+        </section>
+
+        <!-- ================= ANALYZE SECTION ================= -->
+        <div id="section-analyze" class="page-section active">
+            <!-- stats -->
+            <div class="stats-strip">
+                <div class="stat-item">
+                    <div class="num">₹1,750 Cr</div>
+                    <div class="label">lost to cyber fraud (2024)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">7 sec</div>
+                    <div class="label">to clone a voice with AI</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">40%</div>
+                    <div class="label">involve fake authority</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">1930</div>
+                    <div class="label">cyber helpline (India)</div>
+                </div>
+            </div>
+
+            <!-- tool -->
+            <div class="tool-card">
+                <div class="tool-tabs">
+                    <button class="tab-btn active" data-tab="sms">💬 SMS / WhatsApp</button>
+                    <button class="tab-btn" data-tab="call">📞 Call / Voice</button>
+                    <button class="tab-btn" data-tab="link">🔗 Link / Website</button>
+                    <button class="tab-btn" data-tab="voice">🎙️ Voice Sample</button>
+                </div>
+
+                <!-- SMS -->
+                <div id="sms-panel" class="tab-panel active">
+                    <div class="input-group">
+                        <label for="sms-input">Paste the message you received</label>
+                        <textarea id="sms-input" placeholder="e.g. Dear customer, your KYC is expiring. Click here to update immediately or your account will be blocked: http://fake-link.in/kyc"></textarea>
+                    </div>
+                    <button class="btn-primary" id="analyze-sms">Analyze message →</button>
+                    <div id="sms-result" class="result-box"></div>
+                </div>
+
+                <!-- CALL -->
+                <div id="call-panel" class="tab-panel">
+                    <div class="input-group">
+                        <label for="call-desc">Describe the call — who called, what did they say?</label>
+                        <textarea id="call-desc" placeholder="e.g. A man said he was from CBI, told me a parcel with drugs was found in my name, and asked me to stay on the call and not tell anyone."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="caller-id">Caller ID / Number (optional)</label>
+                        <input type="text" id="caller-id" placeholder="e.g. +91 98765 43210 or 'Unknown' or 'Police'">
+                    </div>
+                    <button class="btn-primary" id="analyze-call">Analyze call →</button>
+                    <div id="call-result" class="result-box"></div>
+                </div>
+
+                <!-- LINK -->
+                <div id="link-panel" class="tab-panel">
+                    <div class="input-group">
+                        <label for="link-input">Paste the URL or describe the website</label>
+                        <input type="text" id="link-input" placeholder="e.g. https://sbi-kyc-update.com/login">
+                    </div>
+                    <button class="btn-primary" id="analyze-link">Analyze link →</button>
+                    <div id="link-result" class="result-box"></div>
+                </div>
+
+                <!-- VOICE SAMPLE -->
+                <div id="voice-panel" class="tab-panel">
+                    <div class="input-group">
+                        <label for="voice-desc">Paste the transcript of a suspicious voice message or describe what the voice said</label>
+                        <textarea id="voice-desc" placeholder="e.g. 'Mom, I'm in trouble, please send money fast, don't tell Dad. I'm using a friend's phone.'"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="voice-context">Context — when did this happen?</label>
+                        <select id="voice-context">
+                            <option value="unknown">Unknown number / new contact</option>
+                            <option value="family">Claimed to be family member</option>
+                            <option value="authority">Claimed to be authority / official</option>
+                            <option value="other">Other / not sure</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" id="analyze-voice">Analyze voice transcript →</button>
+                    <div id="voice-result" class="result-box"></div>
+                </div>
+            </div>
+
+            <!-- examples -->
+            <div class="section-label">REAL SCAM PATTERNS</div>
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.3rem;">Try an example</h2>
+            <p style="color:#8FA3BE; margin-bottom: 1rem; font-size: 0.9rem;">Click any card to auto‑fill the tool.</p>
+
+            <div class="example-grid">
+                <div class="example-card" data-example="digital-arrest">
+                    <h4>🚨 Digital arrest scam</h4>
+                    <p>“CBI officer” on video call, says you are a suspect.</p>
+                </div>
+                <div class="example-card" data-example="kyc-expiry">
+                    <h4>🏦 KYC expiry SMS</h4>
+                    <p>“Your bank account will be blocked — update KYC now.”</p>
+                </div>
+                <div class="example-card" data-example="parcel-drugs">
+                    <h4>📦 Parcel with drugs</h4>
+                    <p>“A courier in your name has illegal items. Pay fine.”</p>
+                </div>
+                <div class="example-card" data-example="cloned-voice">
+                    <h4>🎙️ Cloned voice of relative</h4>
+                    <p>“Mom, I’m in trouble, send money fast.”</p>
+                </div>
+                <div class="example-card" data-example="job-offer">
+                    <h4>💼 Fake job offer</h4>
+                    <p>“Work from home, earn ₹50,000/month. Pay fee.”</p>
+                </div>
+                <div class="example-card" data-example="fake-link">
+                    <h4>🔗 Fake bank link</h4>
+                    <p>“sbi-kyc-verify.com” — looks almost real.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SIMULATOR SECTION ================= -->
+        <div id="section-simulator" class="page-section">
+            <div class="tool-card">
+                <div class="section-label">INTERACTIVE TRAINING</div>
+                <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem;">Scam Simulator</h2>
+                <p style="color:#8FA3BE; margin-bottom: 1rem; font-size: 0.9rem;">Practice spotting scams in a safe, simulated environment. Make the right choices to protect yourself.</p>
+
+                <div class="sim-chat" id="sim-chat"></div>
+                <div class="sim-choices" id="sim-choices"></div>
+                <div class="sim-score" id="sim-score"></div>
+                <button class="btn-secondary" id="sim-restart" style="margin-top: 0.8rem;">🔄 Restart simulation</button>
+            </div>
+        </div>
+
+        <!-- ================= COMMUNITY SECTION ================= -->
+        <div id="section-community" class="page-section">
+            <div class="tool-card">
+                <div class="section-label">COMMUNITY DEFENSE</div>
+                <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem;">Report a scam</h2>
+                <p style="color:#8FA3BE; margin-bottom: 1rem; font-size: 0.9rem;">Help others by sharing scam patterns you've encountered. All reports are anonymous.</p>
+
+                <div class="input-group">
+                    <label for="report-type">Scam type</label>
+                    <select id="report-type">
+                        <option value="call">📞 Fake call</option>
+                        <option value="sms">💬 SMS / WhatsApp</option>
+                        <option value="link">🔗 Fake website / link</option>
+                        <option value="voice">🎙️ Cloned voice</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="report-desc">Describe what happened (be specific)</label>
+                    <textarea id="report-desc" placeholder="e.g. Received a call from +91 99999 00000 claiming to be from CBI. They said a parcel with drugs was found in my name and demanded ₹50,000."></textarea>
+                </div>
+                <button class="btn-primary" id="submit-report">Submit anonymous report →</button>
+            </div>
+
+            <div class="section-label">RECENT REPORTS</div>
+            <div class="report-list" id="report-list">
+                <!-- reports will be injected here -->
+            </div>
+        </div>
+
+        <!-- ================= LEARN SECTION ================= -->
+        <div id="section-learn" class="page-section">
+            <div class="section-label">SCAM EDUCATION HUB</div>
+            <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem;">Know the tactics. Stay safe.</h2>
+            <p style="color:#8FA3BE; margin-bottom: 1rem; font-size: 0.9rem;">Understand how modern AI‑powered scams work and how to protect yourself and your family.</p>
+
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <div class="icon">📞</div>
+                    <h4>Digital Arrest Scams</h4>
+                    <p>Fraudsters impersonate police, CBI, or customs officers on video calls. They claim you're involved in a crime and must pay to avoid arrest.</p>
+                    <ul class="tips">
+                        <li>Real agencies never demand payment on a call.</li>
+                        <li>Hang up and call the official number.</li>
+                        <li>Never stay on a call under pressure.</li>
+                    </ul>
+                </div>
+                <div class="edu-card">
+                    <div class="icon">🎙️</div>
+                    <h4>Cloned Voice Scams</h4>
+                    <p>AI can clone a family member's voice from just 7 seconds of audio. Scammers use this to create panic and demand emergency money.</p>
+                    <ul class="tips">
+                        <li>Set a family "safe word" for emergencies.</li>
+                        <li>Call the person back on their known number.</li>
+                        <li>Be suspicious of urgency + secrecy.</li>
+                    </ul>
+                </div>
+                <div class="edu-card">
+                    <div class="icon">🏦</div>
+                    <h4>KYC & Bank Scams</h4>
+                    <p>Fake SMS or links claiming your KYC is expiring or account will be blocked. They steal OTPs and login credentials.</p>
+                    <ul class="tips">
+                        <li>Never click links in unsolicited messages.</li>
+                        <li>Type your bank URL manually.</li>
+                        <li>Banks never ask for OTP or PIN.</li>
+                    </ul>
+                </div>
+                <div class="edu-card">
+                    <div class="icon">📦</div>
+                    <h4>Parcel & Courier Scams</h4>
+                    <p>Scammers claim a parcel in your name contains illegal items and demand a "fine" to avoid legal action.</p>
+                    <ul class="tips">
+                        <li>Track parcels only on official courier sites.</li>
+                        <li>No legitimate courier demands fines over calls.</li>
+                        <li>Report to cybercrime.gov.in.</li>
+                    </ul>
+                </div>
+                <div class="edu-card">
+                    <div class="icon">💼</div>
+                    <h4>Job & Investment Scams</h4>
+                    <p>Fake work-from-home offers that ask for registration fees, or investment schemes promising unrealistic returns.</p>
+                    <ul class="tips">
+                        <li>Legitimate jobs never charge you upfront.</li>
+                        <li>Verify the company independently.</li>
+                        <li>Be wary of "guaranteed returns."</li>
+                    </ul>
+                </div>
+                <div class="edu-card">
+                    <div class="icon">🛡️</div>
+                    <h4>Golden Rules</h4>
+                    <p>Universal principles that protect against most scams.</p>
+                    <ul class="tips">
+                        <li>Verify through official channels — always.</li>
+                        <li>Urgency + secrecy = red flag.</li>
+                        <li>Never share OTP, PIN, or passwords.</li>
+                        <li>Report to 1930 / cybercrime.gov.in.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <footer>
+            <div>Quad AI · PromptWars Bengaluru · Fraud Shield</div>
+            <div>Built for real people at risk · English only · v2.0</div>
+        </footer>
+    </div>
+
+    <!-- toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ---------- SCAM ANALYSIS ENGINE ----------
+        const scamPatterns = {
+            urgency: ['immediately', 'urgent', 'within 24 hours', 'last warning', 'final notice', 'act now', 'expiring', 'blocked', 'suspend', 'deactivate', 'within 2 hours', 'limited time', 'today only', 'before it\'s too late'],
+            authority: ['cbi', 'police', 'income tax', 'customs', 'court', 'legal action', 'fir', 'arrest', 'warrant', 'government', 'rbi', 'trai', 'officer', 'inspector', 'cyber cell', 'narcotics', 'enforcement directorate'],
+            money: ['pay', 'transfer', 'upi', 'bank account', 'credit card', 'debit card', 'otp', 'pin', 'cvv', 'registration fee', 'processing fee', 'fine', 'penalty', 'refund', 'cash', '₹', 'rupees', 'amount'],
+            secrecy: ['do not tell', 'don\'t tell', 'keep it secret', 'confidential', 'between us', 'do not disconnect', 'stay on the line', 'don\'t hang up', 'do not inform', 'no one else'],
+            links: ['http://', 'https://', 'bit.ly', 'tinyurl', 'click here', '.xyz', '.top', '.club', 'kyc-update', 'verify-now', 'login-secure', 'account-update'],
+            personal: ['aadhaar', 'pan card', 'kyc', 'account number', 'date of birth', 'address', 'mother\'s maiden name', 'password'],
+            threats: ['account will be blocked', 'legal action will be taken', 'you will be arrested', 'case will be filed', 'money will be deducted', 'permanent block', 'freeze', 'penalty of', 'fine of'],
+            jobScam: ['work from home', 'earn from home', 'part time job', 'no experience', 'daily payment', 'registration fee', 'training fee', 'investment required'],
+            voiceClone: ['mom', 'dad', 'son', 'daughter', 'papa', 'mummy', 'beta', 'uncle', 'accident', 'hospital', 'in trouble', 'help me', 'send money fast', 'don\'t tell anyone', 'my phone broke', 'this is my new number']
+        };
+
+        function analyzeText(text, type = 'sms') {
+            const lower = text.toLowerCase();
+            let score = 0;
+            let reasons = [];
+            let advice = [];
+
+            function checkPatterns(patterns, category, weight = 1, reasonText = null) {
+                let found = [];
+                patterns.forEach(p => {
+                    if (lower.includes(p.toLowerCase())) found.push(p);
+                });
+                if (found.length > 0) {
+                    score += weight * found.length;
+                    if (reasonText) reasons.push(reasonText.replace('%s', found.slice(0, 3).join(', ')));
+                    else reasons.push(`Contains ${category} keywords: ${found.slice(0, 3).join(', ')}`);
+                }
+                return found;
+            }
+
+            checkPatterns(scamPatterns.urgency, 'urgency', 2, 'Urgency / pressure language: "%s"');
+            checkPatterns(scamPatterns.authority, 'authority', 2, 'Impersonates authority: "%s"');
+            checkPatterns(scamPatterns.money, 'money', 1, 'Requests money / financial info: "%s"');
+            checkPatterns(scamPatterns.secrecy, 'secrecy', 3, 'Asks you to stay secret / on the line: "%s"');
+            checkPatterns(scamPatterns.links, 'links', 2, 'Suspicious link: "%s"');
+            checkPatterns(scamPatterns.personal, 'personal', 1, 'Asks for sensitive data: "%s"');
+            checkPatterns(scamPatterns.threats, 'threats', 2, 'Threat of consequences: "%s"');
+            checkPatterns(scamPatterns.jobScam, 'jobScam', 2, 'Job scam pattern: "%s"');
+            checkPatterns(scamPatterns.voiceClone, 'voiceClone', 2, 'Possible cloned voice / family emergency: "%s"');
+
+            if (type === 'call') {
+                if (lower.includes('cbi') || lower.includes('police') || lower.includes('digital arrest')) {
+                    score += 5;
+                    reasons.push('Mentions law enforcement or "digital arrest" — known scam tactic.');
+                }
+                if (lower.includes('stay on the line') || lower.includes('don\'t hang up')) {
+                    score += 4;
+                    reasons.push('Pressures you to stay on the call — classic hook.');
+                }
+                if (lower.includes('video call') || lower.includes('skype')) {
+                    score += 2;
+                    reasons.push('Uses video call to appear official — deepfake risk.');
+                }
+            }
+
+            if (type === 'link') {
+                if (lower.includes('http') && (lower.includes('kyc') || lower.includes('verify') || lower.includes('login'))) {
+                    score += 3;
+                    reasons.push('Link contains KYC/verify/login — common phishing bait.');
+                }
+                const brands = ['sbi', 'hdfc', 'icici', 'paytm', 'google', 'amazon', 'flipkart'];
+                brands.forEach(b => {
+                    if (lower.includes(b) && !lower.includes(b + '.com') && !lower.includes(b + '.in') && lower.includes('.')) {
+                        score += 2;
+                        reasons.push(`Possible fake domain containing "${b}" — check spelling.`);
+                    }
+                });
+            }
+
+            if (reasons.length === 0) reasons.push('No obvious scam patterns found — but always verify.');
+
+            let riskLevel = 'low', riskLabel = 'Low risk', riskClass = 'risk-low';
+            if (score >= 8) { riskLevel = 'high'; riskLabel = 'High risk — likely scam'; riskClass = 'risk-high'; }
+            else if (score >= 3) { riskLevel = 'medium'; riskLabel = 'Suspicious — proceed with caution'; riskClass = 'risk-medium'; }
+
+            if (riskLevel === 'high') {
+                advice.push('Do NOT click links, share OTPs, or send money.');
+                advice.push('Hang up / stop replying immediately.');
+                advice.push('Verify by calling the official number.');
+                advice.push('Report to cybercrime.gov.in or call 1930.');
+            } else if (riskLevel === 'medium') {
+                advice.push('Double‑check the sender before acting.');
+                advice.push('Never share OTP, PIN, or passwords.');
+                advice.push('Contact the organisation directly.');
+            } else {
+                advice.push('Stay alert — scammers change tactics.');
+                advice.push('When in doubt, verify through official channels.');
+            }
+
+            const displayScore = Math.min(score, 20);
+            const percentage = Math.min(100, (displayScore / 20) * 100);
+
+            return { score: displayScore, percentage, riskLevel, riskLabel, riskClass, reasons: reasons.slice(0, 6), advice };
+        }
+
+        function renderResult(container, analysis) {
+            const { riskLabel, riskClass, reasons, advice, percentage } = analysis;
+            container.innerHTML = `
+                <div class="risk-badge ${riskClass}">${riskLabel}</div>
+                <div class="score-bar-wrap">
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#8FA3BE; margin-bottom:4px;">
+                        <span>Risk score</span><span>${Math.round(percentage)}%</span>
+                    </div>
+                    <div class="score-bar"><div class="score-fill" style="width: ${percentage}%"></div></div>
+                </div>
+                <ul class="reason-list">${reasons.map(r => `<li>${r}</li>`).join('')}</ul>
+                <div class="advice-box"><strong>What to do →</strong><br>${advice.map(a => `• ${a}`).join('<br>')}</div>
+            `;
+            container.classList.add('show');
+        }
+
+        // ---------- TOAST ----------
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // ---------- NAVIGATION ----------
+        document.querySelectorAll('.nav-links button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('section-' + btn.dataset.nav).classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // ---------- TABS ----------
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab + '-panel').classList.add('active');
+            });
+        });
+
+        // ---------- ANALYZE HANDLERS ----------
+        document.getElementById('analyze-sms').addEventListener('click', () => {
+            const text = document.getElementById('sms-input').value.trim();
+            if (!text) return showToast('Please paste a message first.');
+            renderResult(document.getElementById('sms-result'), analyzeText(text, 'sms'));
+        });
+
+        document.getElementById('analyze-call').addEventListener('click', () => {
+            const desc = document.getElementById('call-desc').value.trim();
+            const caller = document.getElementById('caller-id').value.trim();
+            if (!desc) return showToast('Please describe the call first.');
+            renderResult(document.getElementById('call-result'), analyzeText(desc + ' ' + caller, 'call'));
+        });
+
+        document.getElementById('analyze-link').addEventListener('click', () => {
+            const text = document.getElementById('link-input').value.trim();
+            if (!text) return showToast('Please paste a link first.');
+            renderResult(document.getElementById('link-result'), analyzeText(text, 'link'));
+        });
+
+        document.getElementById('analyze-voice').addEventListener('click', () => {
+            const desc = document.getElementById('voice-desc').value.trim();
+            const context = document.getElementById('voice-context').value;
+            if (!desc) return showToast('Please paste the voice transcript.');
+            let combined = desc;
+            if (context === 'family') combined += ' mom dad son daughter family';
+            if (context === 'authority') combined += ' police cbi officer authority';
+            renderResult(document.getElementById('voice-result'), analyzeText(combined, 'call'));
+        });
+
+        // ---------- EXAMPLES ----------
+        const examples = {
+            'digital-arrest': { tab: 'call', desc: 'A man called saying he is from CBI. He said a parcel with drugs was found in my name and I am under digital arrest. He told me to stay on the video call and not tell anyone. He knew my Aadhaar number.', caller: '+91 99999 88888' },
+            'kyc-expiry': { tab: 'sms', text: 'Dear customer, your SBI KYC is expiring today. Your account will be blocked immediately. Click here to update: http://sbi-kyc-update.xyz/login' },
+            'parcel-drugs': { tab: 'call', desc: 'Courier company called. They said a parcel in my name has illegal items. They asked me to pay a fine of ₹25,000 to avoid arrest. They said don\'t tell anyone, stay on the line.', caller: 'Unknown' },
+            'cloned-voice': { tab: 'voice', desc: 'My son called from a new number. He said he had an accident and needs ₹50,000 immediately. He said don\'t tell Dad. The voice sounded exactly like him.', context: 'family' },
+            'job-offer': { tab: 'sms', text: 'Work from home opportunity! Earn ₹50,000 per month. No experience needed. Pay ₹2,000 registration fee to start. WhatsApp us now!' },
+            'fake-link': { tab: 'link', text: 'https://sbi-kyc-verify.com/login' }
+        };
+
+        document.querySelectorAll('.example-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const ex = examples[card.dataset.example];
+                if (!ex) return;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                document.getElementById(ex.tab + '-panel').classList.add('active');
+                document.querySelector(`.tab-btn[data-tab="${ex.tab}"]`).classList.add('active');
+
+                if (ex.tab === 'sms') document.getElementById('sms-input').value = ex.text || '';
+                else if (ex.tab === 'call') {
+                    document.getElementById('call-desc').value = ex.desc || '';
+                    document.getElementById('caller-id').value = ex.caller || '';
+                } else if (ex.tab === 'link') {
+                    document.getElementById('link-input').value = ex.text || '';
+                } else if (ex.tab === 'voice') {
+                    document.getElementById('voice-desc').value = ex.desc || '';
+                    document.getElementById('voice-context').value = ex.context || 'unknown';
+                }
+                document.querySelector('.tool-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+
+        // ---------- SIMULATOR ----------
+        const simScenarios = [
+            {
+                messages: [
+                    { type: 'scammer', text: 'Hello, I am calling from the CBI. A parcel with illegal drugs was found in your name. You are under digital arrest.' },
+                    { type: 'system', text: 'What do you do?' }
+                ],
+                choices: [
+                    { text: 'Stay on the call and cooperate', correct: false, reply: 'Scammer: Good, now share your Aadhaar number and stay on the video call. ❌ You are being scammed!' },
+                    { text: 'Hang up and call CBI official number', correct: true, reply: 'You: I will verify this by calling the official CBI number. ✅ Smart! Scammers hate verification.' },
+                    { text: 'Ask for their ID and badge number', correct: false, reply: 'Scammer: I will send it later, but first pay ₹50,000 or you will be arrested. ❌ They will never provide real credentials.' }
+                ],
+                score: 10
+            },
+            {
+                messages: [
+                    { type: 'scammer', text: 'Dear customer, your bank account will be blocked in 2 hours. Click this link to update KYC: http://sbi-kyc-update.xyz' },
+                    { type: 'system', text: 'What do you do?' }
+                ],
+                choices: [
+                    { text: 'Click the link and update KYC', correct: false, reply: 'The link steals your login credentials. ❌ Your account is compromised!' },
+                    { text: 'Ignore and check the bank app directly', correct: true, reply: 'You open the official bank app — no KYC notice. ✅ Safe! Always verify through official apps.' },
+                    { text: 'Reply asking for more details', correct: false, reply: 'Scammer: Just click the link, it is safe. ❌ Never engage with suspicious messages.' }
+                ],
+                score: 10
+            },
+            {
+                messages: [
+                    { type: 'scammer', text: 'Mom, I had an accident. I need ₹50,000 urgently. Please send it to this UPI ID. Don\'t tell Dad, he will panic.' },
+                    { type: 'system', text: 'What do you do?' }
+                ],
+                choices: [
+                    { text: 'Send the money immediately', correct: false, reply: 'You lost ₹50,000 to a cloned voice scam. ❌ Always verify with a phone call.' },
+                    { text: 'Call your child\'s known number', correct: true, reply: 'You call your child — they are fine. ✅ Classic cloned voice scam avoided!' },
+                    { text: 'Ask "which hospital are you in?"', correct: false, reply: 'Scammer: "Uh... City Hospital, please hurry!" ❌ They often have an answer ready. Verify directly.' }
+                ],
+                score: 10
+            }
+        ];
+
+        let simIndex = 0;
+        let simScoreTotal = 0;
+
+        function renderSim() {
+            const chat = document.getElementById('sim-chat');
+            const choicesDiv = document.getElementById('sim-choices');
+            const scoreDiv = document.getElementById('sim-score');
+
+            if (simIndex >= simScenarios.length) {
+                chat.innerHTML = `<div class="sim-msg system">🎉 Simulation complete! Your score: <strong>${simScoreTotal}/${simScenarios.length * 10}</strong></div>`;
+                choicesDiv.innerHTML = '';
+                scoreDiv.innerHTML = `You scored <strong>${simScoreTotal}</strong> out of ${simScenarios.length * 10}. ${simScoreTotal >= 25 ? 'Excellent scam awareness! 🛡️' : 'Keep practicing to stay safe!'}`;
+                return;
+            }
+
+            const scenario = simScenarios[simIndex];
+            chat.innerHTML = scenario.messages.map(m => `<div class="sim-msg ${m.type}">${m.text}</div>`).join('');
+            scoreDiv.innerHTML = `Scenario ${simIndex + 1} of ${simScenarios.length} · Score: <strong>${simScoreTotal}</strong>`;
+
+            choicesDiv.innerHTML = '';
+            scenario.choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'sim-choice';
+                btn.textContent = c.text;
+                btn.addEventListener('click', () => {
+                    // disable all choices
+                    document.querySelectorAll('.sim-choice').forEach(b => b.disabled = true);
+                    if (c.correct) {
+                        btn.classList.add('correct');
+                        simScoreTotal += scenario.score;
+                    } else {
+                        btn.classList.add('wrong');
+                    }
+                    // show reply
+                    const replyDiv = document.createElement('div');
+                    replyDiv.className = 'sim-msg system';
+                    replyDiv.textContent = c.reply;
+                    chat.appendChild(replyDiv);
+                    scoreDiv.innerHTML = `Score: <strong>${simScoreTotal}</strong>`;
+
+                    setTimeout(() => {
+                        simIndex++;
+                        renderSim();
+                    }, 1800);
+                });
+                choicesDiv.appendChild(btn);
+            });
+        }
+
+        document.getElementById('sim-restart').addEventListener('click', () => {
+            simIndex = 0;
+            simScoreTotal = 0;
+            renderSim();
+        });
+
+        // ---------- COMMUNITY REPORTS ----------
+        const defaultReports = [
+            { type: 'call', text: 'Received call from "CBI" saying parcel with drugs in my name. Asked to stay on video call.', time: '2 hours ago', tag: 'digital arrest' },
+            { type: 'sms', text: 'SMS: "Your SBI KYC expires today, click http://sbi-kyc-update.xyz" — fake link.', time: '5 hours ago', tag: 'phishing' },
+            { type: 'voice', text: 'Scammer cloned my daughter\'s voice saying she had an accident. Demanded ₹30,000 via UPI.', time: '1 day ago', tag: 'cloned voice' },
+            { type: 'call', text: 'Man called claiming to be from courier company. Said parcel with illegal items, demanded ₹15,000 fine.', time: '2 days ago', tag: 'parcel scam' }
+        ];
+
+        function renderReports() {
+            const list = document.getElementById('report-list');
+            const stored = JSON.parse(localStorage.getItem('fraudShieldReports') || '[]');
+            const all = [...stored, ...defaultReports];
+
+            list.innerHTML = all.map(r => `
+                <div class="report-item">
+                    <div class="report-text">
+                        <span class="report-tag">${r.type === 'call' ? '📞 Call' : r.type === 'sms' ? '💬 SMS' : r.type === 'voice' ? '🎙️ Voice' : r.type === 'link' ? '🔗 Link' : '⚠️ Other'}</span>
+                        <span style="margin-left:8px;">${r.text}</span>
+                    </div>
+                    <div class="report-meta">${r.time}</div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('submit-report').addEventListener('click', () => {
+            const type = document.getElementById('report-type').value;
+            const desc = document.getElementById('report-desc').value.trim();
+            if (!desc) return showToast('Please describe the scam first.');
+
+            const stored = JSON.parse(localStorage.getItem('fraudShieldReports') || '[]');
+            stored.unshift({ type, text: desc, time: 'Just now' });
+            localStorage.setItem('fraudShieldReports', JSON.stringify(stored.slice(0, 10)));
+
+            document.getElementById('report-desc').value = '';
+            renderReports();
+            showToast('✅ Report submitted anonymously. Thank you!');
+        });
+
+        // ---------- INIT ----------
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSim();
+            renderReports();
+        });
+
+        console.log('Fraud Shield v2.0 — full toolkit ready.');
+    </script>
+</body>
+</html>
